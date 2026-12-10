@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-033803-81DF-evans-francis-jones-2025-katz-cutoff-limit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_n$ be the path on vertices $1,\\ldots,n$, with adjacency matrix $A_n$. For $0<\\alpha<1/2$, set $K_n(\\alpha)=(I-\\alpha A_n)^{-1}-I$ and define\n$$p_{n,1}(\\alpha)=\\min_{1\\le i\\le n-1}K_n(\\alpha)_{i,i+1}-\\max_{1\\le i\\le n-2}K_n(\\alpha)_{i,i+2}.$$\nA cut-off value is a root of $p_{n,1}$ in $(0,1/2)$. Theorem 19 with $j=1$ supplies a root in $(1/\\sqrt{5},1/2)$ for every integer $n\\ge 6$.\n\nConjecture 4 asserts that for every sequence $(\\alpha_n)$ of cut-off values, $\\alpha_n>1/\\sqrt{5}$ for every $n\\ge 6$ and $\\lim_{n\\to\\infty}\\alpha_n=1/\\sqrt{5}$.",
+          "title": "Evans–Francis–Jones Conjecture 4 on the Katz cut-off limit for path graphs",
+          "value": "The conjecture identifies the limiting decay parameter at which the smallest Katz similarity of adjacent vertices meets the largest Katz similarity of vertices at distance two."
+        },
+        "zh": {
+          "statement": "设 $P_n$ 是顶点为 $1,\\ldots,n$ 的路径图，邻接矩阵为 $A_n$。对 $0<\\alpha<1/2$，令 $K_n(\\alpha)=(I-\\alpha A_n)^{-1}-I$，并定义\n$$p_{n,1}(\\alpha)=\\min_{1\\le i\\le n-1}K_n(\\alpha)_{i,i+1}-\\max_{1\\le i\\le n-2}K_n(\\alpha)_{i,i+2}.$$\n$p_{n,1}$ 在 $(0,1/2)$ 中的根称为截断值。定理 19 取 $j=1$ 表明，对每个整数 $n\\ge 6$，在 $(1/\\sqrt{5},1/2)$ 中存在一个根。\n\n猜想 4 断言，对任意截断值序列 $(\\alpha_n)$，每个 $n\\ge 6$ 都有 $\\alpha_n>1/\\sqrt{5}$，且 $\\lim_{n\\to\\infty}\\alpha_n=1/\\sqrt{5}$。",
+          "title": "Evans–Francis–Jones 猜想 4：路径图的 Katz 截断值极限",
+          "value": "这条猜想确定了衰减参数的极限。在截断值处，相邻顶点对的最小 Katz 相似度等于距离为二的顶点对的最大 Katz 相似度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Emily J. Evans",
+          "Amanda E. Francis",
+          "Rebecca D. Jones"
+        ],
+        "locator": "§4.2, p. 17, Conjecture 4 (also stated in §1, p. 3). The cut-off is defined on p. 16 following Theorem 19.",
+        "path": "README.md",
+        "prior_credit": "Evans, Francis, and Jones proved existence of a root in the stated interval for each n ≥ 6 in Theorem 19 with j = 1. The fixed TrureTuring declaration proves this existence clause, the strict lower bound for every admissible root, and convergence of every admissible root sequence.",
+        "revision": "4d2d7357adaa920d19c26a6fd0d3853415b81c94",
+        "sha256": "02ead08a83a5d294bd6323beb59e37d73b08719baa709bc7a89a22cd8823b022"
+      },
+      "state": "preparing",
+      "target_digest": "00ac1ed2d81136fd1ea5159d8ad1ab9abbc04820229d434762b0f4ec0e0f2806"
+    }
+  }
 }

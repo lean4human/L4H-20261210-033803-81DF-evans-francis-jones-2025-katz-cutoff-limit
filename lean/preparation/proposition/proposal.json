@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P_n$ be the path on vertices $1,\\ldots,n$, with adjacency matrix $A_n$. For $0<\\alpha<1/2$, set $K_n(\\alpha)=(I-\\alpha A_n)^{-1}-I$",
+      "id": "path_and_katz_matrix",
+      "lean_fragment": "noncomputable def EvansFrancisJones.katz (n : ℕ) (α : ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n  (1 - α • (SimpleGraph.pathGraph n).adjMatrix ℝ)⁻¹ - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p_{n,1}(\\alpha)=\\min_{1\\le i\\le n-1}K_n(\\alpha)_{i,i+1}-\\max_{1\\le i\\le n-2}K_n(\\alpha)_{i,i+2}.$$",
+      "id": "distance_gap",
+      "lean_fragment": "noncomputable def EvansFrancisJones.katzCutoffGap (n : ℕ) (α : ℝ) : ℝ :=\n  (⨅ i : Fin (n - 1), EvansFrancisJones.katzEntry n α i (i + 1)) -\n    ⨆ i : Fin (n - 2), EvansFrancisJones.katzEntry n α i (i + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Theorem 19 with $j=1$ supplies a root in $(1/\\sqrt{5},1/2)$ for every integer $n\\ge 6$.",
+      "id": "finite_existence",
+      "lean_fragment": "  (∀ n : ℕ, 6 ≤ n →\n    ∃ a : ℝ, 1 / Real.sqrt 5 < a ∧ a < 1 / 2 ∧\n      EvansFrancisJones.katzCutoffGap n a = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The root conditions $0<\\alpha_n<1/2$ and $p_{n,1}(\\alpha_n)=0$ are required for all $n\\ge 6$. The sequence may take arbitrary real values for $n<6$.",
+      "id": "admissible_sequences",
+      "lean_fragment": "  ∀ α : ℕ → ℝ,\n    (∀ n : ℕ, 6 ≤ n →\n      0 < α n ∧ α n < 1 / 2 ∧ EvansFrancisJones.katzCutoffGap n (α n) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\alpha_n>1/\\sqrt{5}$ for every $n\\ge 6$",
+      "id": "strict_lower_bound",
+      "lean_fragment": "(∀ n : ℕ, 6 ≤ n → 1 / Real.sqrt 5 < α n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\lim_{n\\to\\infty}\\alpha_n=1/\\sqrt{5}$.",
+      "id": "limit",
+      "lean_fragment": "Tendsto α atTop (𝓝 (1 / Real.sqrt 5))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d2d7357adaa920d19c26a6fd0d3853415b81c94",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies the literal Katz matrix and the finite gap, retains the source existence theorem, and states the strict lower bound and limit for every admissible cut-off sequence.",
+      "credit": "Emily J. Evans, Amanda E. Francis and Rebecca D. Jones posed Conjecture 4 and proved root existence in Theorem 19 of arXiv:2509.02874v1. TrureTuring subsequently recorded a complete Lean proof at the fixed Result.result declaration.",
+      "motivation": "The decay parameter governs when adjacent and distance-two pairs cease to have strictly separated Katz similarities on paths. The limiting cut-off describes this comparison for large path sizes.",
+      "statement": "Let $P_n$ be the path on vertices $1,\\ldots,n$, with adjacency matrix $A_n$. For $0<\\alpha<1/2$, set $K_n(\\alpha)=(I-\\alpha A_n)^{-1}-I$ and define\n$$p_{n,1}(\\alpha)=\\min_{1\\le i\\le n-1}K_n(\\alpha)_{i,i+1}-\\max_{1\\le i\\le n-2}K_n(\\alpha)_{i,i+2}.$$\nA cut-off value is a root of $p_{n,1}$ in $(0,1/2)$. Theorem 19 with $j=1$ supplies a root in $(1/\\sqrt{5},1/2)$ for every integer $n\\ge 6$.\n\nConjecture 4 asserts that for every sequence $(\\alpha_n)$ of cut-off values, $\\alpha_n>1/\\sqrt{5}$ for every $n\\ge 6$ and $\\lim_{n\\to\\infty}\\alpha_n=1/\\sqrt{5}$.",
+      "title": "Evans–Francis–Jones Conjecture 4 on the Katz cut-off limit for path graphs"
+    },
+    "zh": {
+      "contribution": "Lean 固定原文的 Katz 矩阵和有限极值差，保留原文根存在性定理，并对每个满足根条件的序列给出严格下界及极限。",
+      "credit": "Emily J. Evans、Amanda E. Francis 和 Rebecca D. Jones 在 arXiv:2509.02874v1 提出猜想 4，在定理 19 证明根存在性。TrureTuring 的固定 Result.result 声明给出了完整 Lean 解答。",
+      "motivation": "路径图的衰减参数决定相邻顶点对和距离为二的顶点对的 Katz 相似度何时不再严格分离，截断值的极限描述大规模路径图中的这一比较。",
+      "statement": "设 $P_n$ 是顶点为 $1,\\ldots,n$ 的路径图，邻接矩阵为 $A_n$。对 $0<\\alpha<1/2$，令 $K_n(\\alpha)=(I-\\alpha A_n)^{-1}-I$，并定义\n$$p_{n,1}(\\alpha)=\\min_{1\\le i\\le n-1}K_n(\\alpha)_{i,i+1}-\\max_{1\\le i\\le n-2}K_n(\\alpha)_{i,i+2}.$$\n$p_{n,1}$ 在 $(0,1/2)$ 中的根称为截断值。定理 19 取 $j=1$ 表明，对每个整数 $n\\ge 6$，在 $(1/\\sqrt{5},1/2)$ 中存在一个根。\n\n猜想 4 断言，对任意截断值序列 $(\\alpha_n)$，每个 $n\\ge 6$ 都有 $\\alpha_n>1/\\sqrt{5}$，且 $\\lim_{n\\to\\infty}\\alpha_n=1/\\sqrt{5}$。",
+      "title": "Evans–Francis–Jones 猜想 4：路径图的 Katz 截断值极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-033803-81DF-evans-francis-jones-2025-katz-cutoff-limit",
+  "review_scope": {
+    "boundary_cases": "At n=6 both distance layers exist. For n<6 arbitrary real sequence terms have no effect on the limit. The root conditions use open intervals including strict lower and upper bounds.",
+    "correspondence": {
+      "conclusion": "Theorem 19 supplies a root in (1/√5,1/2) for each size. Conjecture 4 asks for convergence to 1/√5 from above, expressed as a strict tail bound and real sequence limit.",
+      "correspondence": "The zero-based path vertices correspond to one-based source vertices, both extrema cover all existing pairs of their respective distances, and the root conditions and conclusions preserve the source quantifiers.",
+      "definitions": "Definition 1 on p. 2 defines the Katz matrix. The displayed distance-j difference after Proposition 14 on p. 13 specializes to the distance-one gap in the target.",
+      "hypotheses": "Path graph sizes satisfy n ≥ 6, the root parameter lies in (0,1/2), and the distance-one gap vanishes for every selected tail term.",
+      "reviewer": "site-review-m5dKTuuV1eHbgPFRzmHP9IBblQW7oRJgJ00xOEgSncs",
+      "scope": "The target is the distance-one path cut-off convergence conjecture with the cited existence clause. The general ordering problem for various graph families on p. 12 is a separate question.",
+      "source_statement": "The source is arXiv:2509.02874v1, Conjecture 4 on pp. 3 and 17, with the root definition on p. 16 and the existence theorem immediately preceding it."
+    },
+    "dependencies": "The frozen target imports Mathlib only. Its definitions use path graphs, adjacency matrices, matrix inversion, finite infimum and supremum, real square root and the real topology. The known proof citation is separately pinned.",
+    "domains": "All relevant sizes are natural numbers at least six. Matrix entries and decay parameters are real. The admissible open interval here is the one studied in §4.2.",
+    "nonvacuity": "The first conjunct requires an actual root in the given open interval for each permitted size. It therefore provides the witnesses needed to choose an admissible sequence.",
+    "preparer": "site-publication-4d2d7357adaa920d19c26a6fd0d3853415b81c94",
+    "reviewer": "site-review-m5dKTuuV1eHbgPFRzmHP9IBblQW7oRJgJ00xOEgSncs",
+    "source_sha256": "02ead08a83a5d294bd6323beb59e37d73b08719baa709bc7a89a22cd8823b022",
+    "target_digest": "00ac1ed2d81136fd1ea5159d8ad1ab9abbc04820229d434762b0f4ec0e0f2806"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Emily J. Evans",
+      "Amanda E. Francis",
+      "Rebecca D. Jones"
+    ],
+    "locator": "§4.2, p. 17, Conjecture 4 (also stated in §1, p. 3). The cut-off is defined on p. 16 following Theorem 19.",
+    "path": "README.md",
+    "prior_credit": "Evans, Francis, and Jones proved existence of a root in the stated interval for each n ≥ 6 in Theorem 19 with j = 1. The fixed TrureTuring declaration proves this existence clause, the strict lower bound for every admissible root, and convergence of every admissible root sequence.",
+    "revision": "4d2d7357adaa920d19c26a6fd0d3853415b81c94",
+    "sha256": "02ead08a83a5d294bd6323beb59e37d73b08719baa709bc7a89a22cd8823b022"
+  },
+  "source_digest": "02ead08a83a5d294bd6323beb59e37d73b08719baa709bc7a89a22cd8823b022",
+  "sources": {
+    "README.md": {
+      "sha256": "02ead08a83a5d294bd6323beb59e37d73b08719baa709bc7a89a22cd8823b022"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Finset Filter Topology\n\nnoncomputable def EvansFrancisJones.katz (n : ℕ) (α : ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n  (1 - α • (SimpleGraph.pathGraph n).adjMatrix ℝ)⁻¹ - 1\n\nnoncomputable def EvansFrancisJones.katzEntry (n : ℕ) (α : ℝ) (i j : ℕ) : ℝ :=\n  if h : i < n ∧ j < n then EvansFrancisJones.katz n α ⟨i, h.1⟩ ⟨j, h.2⟩ else 0\n\n/-- The gap between the minimum at distance one and the maximum at distance two. -/\nnoncomputable def EvansFrancisJones.katzCutoffGap (n : ℕ) (α : ℝ) : ℝ :=\n  (⨅ i : Fin (n - 1), EvansFrancisJones.katzEntry n α i (i + 1)) -\n    ⨆ i : Fin (n - 2), EvansFrancisJones.katzEntry n α i (i + 2)\n\n/-- Theorem 19 for distance one supplies the roots in Conjecture 4. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 6 ≤ n →\n    ∃ a : ℝ, 1 / Real.sqrt 5 < a ∧ a < 1 / 2 ∧\n      EvansFrancisJones.katzCutoffGap n a = 0) ∧\n  ∀ α : ℕ → ℝ,\n    (∀ n : ℕ, 6 ≤ n →\n      0 < α n ∧ α n < 1 / 2 ∧ EvansFrancisJones.katzCutoffGap n (α n) = 0) →\n    (∀ n : ℕ, 6 ≤ n → 1 / Real.sqrt 5 < α n) ∧\n      Tendsto α atTop (𝓝 (1 / Real.sqrt 5))\n",
+    "state": "preparing",
+    "target_digest": "00ac1ed2d81136fd1ea5159d8ad1ab9abbc04820229d434762b0f4ec0e0f2806"
+  },
+  "target_id": "proposition"
+}

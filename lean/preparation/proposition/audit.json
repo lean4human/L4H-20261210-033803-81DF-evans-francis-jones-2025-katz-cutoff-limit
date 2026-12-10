@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Only n ≥ 6 and interior α are used in the root clauses. The total matrix inverse outside these hypotheses creates no extra source obligation.",
+      "clause": "path_and_katz_matrix",
+      "conclusion": "The displayed inverse minus identity agrees with Definition 1 and preserves each entry of the Katz matrix after relabeling vertices.",
+      "definitions": "Fin n with pathGraph n represents vertices 1 through n by shifting their numbers down by one. Matrix 1 is the identity.",
+      "dependencies": "The target uses Mathlib real matrices, scalar multiplication, the matrix identity and inverse, and SimpleGraph.pathGraph.",
+      "hypotheses": "Definition 1 on p. 2 requires 0 < α < 1/ρ(A). Section 4.2 works with 0 < α < 1/2, which satisfies this spectral restriction on paths.",
+      "nonvacuity": "Paths of every relevant size have maximum degree two, so α in the stated interval gives an invertible I minus αA.",
+      "quantifiers": "For each natural size n and real α the definition gives a square real matrix indexed by the path vertices.",
+      "scope_and_credit": "Definition 1 in the 2025 source is credited to the cited formulation. This target concerns paths in the interval studied in §4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The largest natural indices used are n−2 with i+1=n−1 and n−3 with i+2=n−1. The out-of-range zero branch of katzEntry is never used.",
+      "clause": "distance_gap",
+      "conclusion": "Finite infimum of the first set and supremum of the second set in ℝ coincide with minimum and maximum, and the subtraction has the source order.",
+      "definitions": "On p. 13 after Proposition 14 the gap is min of distance-j entries minus max of distance-(j+1) entries. Here j=1.",
+      "dependencies": "The gap uses the preceding katz definition and the bounded natural-to-Fin conversion in katzEntry, plus Mathlib real infima and suprema.",
+      "hypotheses": "For n ≥ 6 the two indexing sets are finite and nonempty. α lies in the interval relevant to the Katz inverse.",
+      "nonvacuity": "For n=6 the extrema have five and four terms respectively. All permitted n have actual pairs in both distance layers.",
+      "quantifiers": "For every relevant n and α, all existing pairs at distance one and all existing pairs at distance two are included in the respective extrema.",
+      "scope_and_credit": "This is the distance-one specialization of the displayed gap in §4.2 p. 13. The source prose about the sign is not required for the root equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are excluded by strict inequalities. No bound or witness is required for sizes below six.",
+      "clause": "finite_existence",
+      "conclusion": "The first conjunct asserts existence of a zero strictly between 1/√5 and 1/2 for each permitted size, matching the source theorem.",
+      "definitions": "The variable a applies to the distance-one gap defined above and Real.sqrt 5 denotes the positive square root of five.",
+      "dependencies": "The conjunct uses the literal gap, real inequalities and Real.sqrt. Its existence statement is attributed to the source theorem.",
+      "hypotheses": "Theorem 19 on p. 16 assumes n−j ≥ 5. Substitution j=1 gives precisely n ≥ 6 for integer path sizes.",
+      "nonvacuity": "The interval is nonempty because 0 < 1/√5 < 1/2. The source Theorem 19 supplies an actual root for each size and hence permits selection of a tail sequence.",
+      "quantifiers": "For each natural n at least six there exists a real root a. The witness may vary with the graph size n.",
+      "scope_and_credit": "Evans, Francis and Jones established this finite existence clause in Theorem 19 of the same paper. It is retained to secure existence for Conjecture 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first six sequence entries can be any reals, including zero. They are outside both the tail root condition and tail strict bound.",
+      "clause": "admissible_sequences",
+      "conclusion": "Every admissible root-selection sequence is within the scope of the implication and both conclusions use that same sequence.",
+      "definitions": "The source p. 16 names roots of n p_1 cut-off values. The frozen statement selects the roots in the §4.2 parameter interval.",
+      "dependencies": "The domain ℕ → ℝ and the preceding gap definition suffice for the root-selection assumption. No external theorem is imported into the target.",
+      "hypotheses": "Each tail term must be strictly between zero and one half and make the gap zero. No premise about uniqueness, monotonicity or a lower bound of 1/√5 is assumed.",
+      "nonvacuity": "The finite existence conjunct supplies a root per n ≥ 6. Choice produces a sequence on this tail and arbitrary values extend it to all natural indices.",
+      "quantifiers": "The second conjunct quantifies over every function α : ℕ → ℝ and imposes the root condition separately on every n ≥ 6.",
+      "scope_and_credit": "The universal quantification makes explicit the sequence of cut-off values in the authors’ Conjecture 4, following the fixed TrureTuring dossier statement echo.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the threshold at any n ≥ 6 would violate this clause. Nothing is required for n below six.",
+      "clause": "strict_lower_bound",
+      "conclusion": "The Lean inequality is the reversed notation of α_n > 1/√5 and gives the from-above part of Conjecture 4.",
+      "definitions": "The threshold is the real reciprocal of the positive square root of five, the same numerical constant on p. 17.",
+      "dependencies": "This obligation uses real strict order and Real.sqrt together with the same α and n from the root hypothesis.",
+      "hypotheses": "Only the root-selection hypothesis in the preceding implication is needed. The lower bound is a conclusion, including for roots initially allowed below the threshold.",
+      "nonvacuity": "The existence clause ensures root sequences are available. Thus the universal lower bound actually constrains roots at every permitted size.",
+      "quantifiers": "For every admissible sequence and every natural n at least six, the particular term is required to satisfy a strict lower bound.",
+      "scope_and_credit": "The words “from above” on pp. 3 and 17 motivate the strict lower bound. The target does not extend the conjecture to a prescribed convergence speed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing any of the first six real values does not change convergence at the atTop filter. The limit is over unbounded n.",
+      "clause": "limit",
+      "conclusion": "The destination neighborhood is exactly the reciprocal square root of five, as in Conjecture 4 on pp. 3 and 17.",
+      "definitions": "Tendsto with atTop on ℕ and the neighborhood filter of a real number is ordinary convergence of a real sequence.",
+      "dependencies": "Mathlib Filter.Tendsto, atTop and real topology express the limit. The target shares the same root sequence and threshold with the strict bound.",
+      "hypotheses": "Every n ≥ 6 obeys the root conditions. The sequence is otherwise arbitrary and no monotonicity premise is needed.",
+      "nonvacuity": "The first conjunct enables at least one admissible infinite tail, so convergence cannot follow solely from an empty selection family.",
+      "quantifiers": "The limit statement applies separately to every admissible natural-indexed root-selection sequence in the second conjunct.",
+      "scope_and_credit": "The limit is the open conjectural conclusion in the September 2025 source, distinct in attribution from Theorem 19’s proved existence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a89331027a44f4bf71bc23e41717604adf96278be749b5f4a43645edd1cfdfc7",
+  "repository": "lean4human/L4H-20261210-033803-81DF-evans-francis-jones-2025-katz-cutoff-limit",
+  "reviewer_operation": "site-review-m5dKTuuV1eHbgPFRzmHP9IBblQW7oRJgJ00xOEgSncs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read Definition 1 on p. 2, the introduction’s Conjecture 4 on p. 3, the displayed gap after Proposition 14 on p. 13, Theorem 19 and the cut-off definition on p. 16, and Conjecture 4 on p. 17 of arXiv:2509.02874v1. Every source obligation present in the frozen manuscript is covered by the six anchored clauses. The existence clause specializes Theorem 19 to j=1 and makes the universal sequence statement nonvacuous. The gap formula preserves the displayed order of the extrema, even though adjacent prose on pp. 13 and 16 has inconsistent ordering descriptions. The strict bound and limit express convergence from above for the root sequences in (0,1/2). The p. 12 general graph-family ordering question is independent and is recorded with its own source coordinate.",
+  "source_digest": "02ead08a83a5d294bd6323beb59e37d73b08719baa709bc7a89a22cd8823b022",
+  "target_id": "proposition"
+}

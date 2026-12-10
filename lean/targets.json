@@ -24,6 +24,30 @@
           "value": "这条猜想确定了衰减参数的极限。在截断值处，相邻顶点对的最小 Katz 相似度等于距离为二的顶点对的最大 Katz 相似度。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=6 both distance layers exist. For n<6 arbitrary real sequence terms have no effect on the limit. The root conditions use open intervals including strict lower and upper bounds.",
+        "correspondence": {
+          "conclusion": "Theorem 19 supplies a root in (1/√5,1/2) for each size. Conjecture 4 asks for convergence to 1/√5 from above, expressed as a strict tail bound and real sequence limit.",
+          "correspondence": "The zero-based path vertices correspond to one-based source vertices, both extrema cover all existing pairs of their respective distances, and the root conditions and conclusions preserve the source quantifiers.",
+          "definitions": "Definition 1 on p. 2 defines the Katz matrix. The displayed distance-j difference after Proposition 14 on p. 13 specializes to the distance-one gap in the target.",
+          "hypotheses": "Path graph sizes satisfy n ≥ 6, the root parameter lies in (0,1/2), and the distance-one gap vanishes for every selected tail term.",
+          "reviewer": "site-review-m5dKTuuV1eHbgPFRzmHP9IBblQW7oRJgJ00xOEgSncs",
+          "scope": "The target is the distance-one path cut-off convergence conjecture with the cited existence clause. The general ordering problem for various graph families on p. 12 is a separate question.",
+          "source_statement": "The source is arXiv:2509.02874v1, Conjecture 4 on pp. 3 and 17, with the root definition on p. 16 and the existence theorem immediately preceding it."
+        },
+        "dependencies": "The frozen target imports Mathlib only. Its definitions use path graphs, adjacency matrices, matrix inversion, finite infimum and supremum, real square root and the real topology. The known proof citation is separately pinned.",
+        "domains": "All relevant sizes are natural numbers at least six. Matrix entries and decay parameters are real. The admissible open interval here is the one studied in §4.2.",
+        "evidence": {
+          "audit_sha256": "f30491bea3ff30972c98c343bb6b26dc7079091b6ae48352e969c1caa41db2cd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a89331027a44f4bf71bc23e41717604adf96278be749b5f4a43645edd1cfdfc7"
+        },
+        "nonvacuity": "The first conjunct requires an actual root in the given open interval for each permitted size. It therefore provides the witnesses needed to choose an admissible sequence.",
+        "preparer": "site-publication-4d2d7357adaa920d19c26a6fd0d3853415b81c94",
+        "reviewer": "site-review-m5dKTuuV1eHbgPFRzmHP9IBblQW7oRJgJ00xOEgSncs",
+        "source_sha256": "02ead08a83a5d294bd6323beb59e37d73b08719baa709bc7a89a22cd8823b022",
+        "target_digest": "00ac1ed2d81136fd1ea5159d8ad1ab9abbc04820229d434762b0f4ec0e0f2806"
+      },
       "source": {
         "authors": [
           "Emily J. Evans",
@@ -36,7 +60,7 @@
         "revision": "4d2d7357adaa920d19c26a6fd0d3853415b81c94",
         "sha256": "02ead08a83a5d294bd6323beb59e37d73b08719baa709bc7a89a22cd8823b022"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "00ac1ed2d81136fd1ea5159d8ad1ab9abbc04820229d434762b0f4ec0e0f2806"
     }
   }
